@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat UlangTahun, CUYYYYY💖</title>
+  <meta name="description" content="Sebuah ucapan ulang tahun yang penuh cinta dan kegemasan — spesial untukmu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <canvas id="particles-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div id="music-player">
+    <div id="vinyl"></div>
+    <div id="music-info">
+      <span class="song-title">Love Song 🎵</span>
+      <span class="song-artist">For You, Sayang</span>
+    </div>
+    <button id="play-btn" onclick="toggleMusic()" title="Play/Pause">▶</button>
+  </div>
+  <audio id="bg-music" loop>
+    <source src="samuelfjohanns-romantic-keys-153559.mp3" type="audio/mpeg" />
+  </audio>
+
+  <section id="hero">
+    <p class="hero-tagline">✨ Hari Paling Istimewa ✨</p>
+    <h1 class="hero-title">Ada pesan rahasia buat<br /><span>si paling gemas... 💌</span></h1>
+    <div id="envelope-wrap" onclick="openEnvelope()">
+      <div class="envelope">
+        <div class="envelope-flap" id="env-flap"></div>
+        <div class="envelope-letter" id="env-letter">💖</div>
+        <div class="envelope-seal">💌</div>
+      </div>
+    </div>
+    <p class="hero-hint">👆 Klik amplop untuk membuka kejutan!</p>
+    <button class="btn-open" onclick="openEnvelope()" id="open-btn">Buka Pesan Rahasianya 💝</button>
+  </section>
+
+  <div id="main-content">
+    <div class="section-divider">✨ 🌸 💖 🌸 ✨</div>
+
+    <section class="section fade-in-up" id="love-letter-section">
+      <h2 class="section-title">💌 Surat Cintaku Buat Kamu</h2>
+      <p class="section-subtitle">Ditulis dari hati yang paling dalam ~</p>
+      <div class="letter-card">
+        <span class="letter-doodles tl">🌸</span>
+        <span class="letter-doodles tr">⭐</span>
+        <span class="letter-doodles bl">🦋</span>
+        <span class="letter-doodles br">🌺</span>
+        <div class="letter-header">Kepada: <em>Azizah Aini Ramadhani</em> 🥺</div>
+        <div class="letter-body">
+          <p>Hay hayyyy sayang! 🎉</p><br />
+          <p>Selamat ulang tahun ya, sayang! 🎂 Semoga hari ini jadi hari yang paling indah dan penuh kebahagiaan buat
+            kamu. Terima kasih sudah lahir dan jadi alasan aku senyum-senyum sendiri tiap hari.</p><br />
+          <p>Walaupun kadang atau pun setiap hari kamu suka<span class="highlight">Meler</span>, aku tetap
+            sayang banget <span class="letter-sticker">10000%</span> bahkan mungkin lebih dari itu! 🥰</p><br />
+          <p>Di hari ulang tahun kamu ini, aku doain kamu bisa adaptasi sama kerjaan kamu apapun masalahnya <span
+              class="highlight">amiinnn!!!</span>Dan semoga menjadi ahli Gizi yang berdiri teguh dengan pendiriannya
+            <span class="highlight">dan juga jangan lupa kabarin aku yaa~</span> 😏✨
+          </p><br />
+          <p>I love you to the moon, the stars, and all the galaxies in between 🌙⭐</p>
+        </div>
+        <div class="letter-signature">With all my love, Aku 💕</div>
+      </div>
+    </section>
+
+    <div class="section-divider">🌸 💕 🌸</div>
+
+    <section class="section fade-in-up" id="reasons-section">
+      <h2 class="section-title">💖 Kenapa Aku Sayang Kamu?</h2>
+      <p class="section-subtitle">Klik tombol di bawah dan temukan jawabannya~</p>
+      <button class="reasons-btn" onclick="showReason()" id="reasons-btn">Klik untuk tahu kenapa aku sayang kamu
+        💖</button>
+      <div class="reason-card" id="reason-card">
+        <span class="reason-emoji" id="reason-emoji">💕</span>
+        <div class="reason-number" id="reason-num">Alasan #1</div>
+        <div class="reason-text" id="reason-text">...</div>
+      </div>
+      <div class="reasons-counter" id="reasons-counter" style="display:none;">Sudah <span id="click-count">0</span> kali
+        kamu klik 🥺 (aku punya banyak alasan lho!)</div>
+    </section>
+
+    <div class="section-divider">⭐ 🎀 ⭐</div>
+
+    <section class="section fade-in-up" id="quiz-section">
+      <h2 class="section-title">🎮 Mini Quiz Lucu</h2>
+      <p class="section-subtitle">Jawab jujur ya, jangan curang! 😜</p>
+      <div class="quiz-card">
+        <span class="quiz-emoji">🥺</span>
+        <h3 class="quiz-question">Seberapa sayang kamu sama aku?</h3>
+        <div class="quiz-buttons" id="quiz-buttons">
+          <button class="quiz-btn-yes" onclick="quizYes()" id="btn-yes">Sayang Bangeeett!! 💖</button>
+          <button class="quiz-btn-no" id="btn-no" onmouseover="fleeButton(event)" ontouchstart="fleeButton(event)">Biasa
+            Aja 😜</button>
+        </div>
+        <div class="quiz-result" id="quiz-result">
+          🎉 I know! I love you more! 🥺🥰<br />
+          <small style="font-weight:400;font-size:0.85rem;">Aku udah tahu kok, soalnya aku juga sayang kamu~~~</small>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider">📸 🎞️ 📸</div>
+
+    <section class="section fade-in-up" id="gallery-section">
+      <h2 class="section-title">📸 Memory Lane Kita</h2>
+      <p class="section-subtitle">Kenangan manis yang selalu aku simpan di hati 🥺</p>
+      <div class="gallery-slider">
+        <div class="gallery-track" id="gallery-track">
+          <div class="polaroid">
+            <div class="polaroid-tape"></div>
+            <div class="polaroid-img">
+              <!-- ✏️ Ganti FOTO_1.jpg dengan nama file foto kamu (letakkan di folder yang sama) -->
+              <img src="Foto1.jpeg" alt="First time bareng"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+              <div class="placeholder-text" style="display:none">📷<br />FOTO_1<br /><small>Isi src= dengan nama file
+                  foto</small></div>
+            </div>
+            <div class="polaroid-caption">Foto favoritku heheh 🥺</div>
+          </div>
+          <div class="polaroid">
+            <div class="polaroid-tape"></div>
+            <div class="polaroid-img">
+              <!-- ✏️ Ganti FOTO_2.jpg dengan nama file foto kamu -->
+              <img src="Foto2.jpeg" alt="Ketawa bareng"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+              <div class="placeholder-text" style="display:none">📷<br />FOTO_2<br /><small>Isi src= dengan nama file
+                  foto</small></div>
+            </div>
+            <div class="polaroid-caption">Ketawa bareng terus 😂💕</div>
+          </div>
+          <div class="polaroid">
+            <div class="polaroid-tape"></div>
+            <div class="polaroid-img">
+              <!-- ✏️ Ganti FOTO_3.jpg dengan nama file foto kamu -->
+              <img src="Foto3.jpeg" alt="Momen favorit"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+              <div class="placeholder-text" style="display:none">📷<br />FOTO_3<br /><small>Isi src= dengan nama file
+                  foto</small></div>
+            </div>
+            <div class="polaroid-caption">Momen paling favorit 🌸</div>
+          </div>
+          <div class="polaroid">
+            <div class="polaroid-tape"></div>
+            <div class="polaroid-img">
+              <!-- ✏️ Ganti FOTO_4.jpg dengan nama file foto kamu -->
+              <img src="Foto4.jpeg" alt="Kamu lucu"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+              <div class="placeholder-text" style="display:none">📷<br />FOTO_4<br /><small>Isi src= dengan nama file
+                  foto</small></div>
+            </div>
+            <div class="polaroid-caption">Foto favoritku lagi hahahahah</div>
+          </div>
+          <div class="polaroid">
+            <div class="polaroid-tape"></div>
+            <div class="polaroid-img">
+              <!-- ✏️ Ganti FOTO_5.jpg dengan nama file foto kamu -->
+              <img src="Foto5.jpeg" alt="Happy memories"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+              <div class="placeholder-text" style="display:none">📷<br />FOTO_5<br /><small>Isi src= dengan nama file
+                  foto</small></div>
+            </div>
+            <div class="polaroid-caption">Happy memories forever 💖</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-controls">
+        <button class="gallery-btn" onclick="galleryPrev()">◀</button>
+        <div class="gallery-dots" id="gallery-dots"></div>
+        <button class="gallery-btn" onclick="galleryNext()">▶</button>
+      </div>
+    </section>
+
+    <div class="section-divider">🎟️ 🎁 🎟️</div>
+
+    <section class="section fade-in-up" id="coupons-section">
+      <h2 class="section-title">🎟️ Virtual Love Coupons</h2>
+      <p class="section-subtitle">Kado spesial dari aku, bisa diklaim kapan saja! 🥰</p>
+      <div class="coupons-grid">
+        <div class="coupon" id="coupon-1">
+          <div class="coupon-stamp">✅</div>
+          <div class="coupon-header"><span class="coupon-emoji">🍬</span>
+            <div class="coupon-title">Satu Buah Permen Manis</div>
+          </div>
+          <div class="coupon-body">
+            <p class="coupon-desc">Klaim ini kalau kamu lagi butuh yang manis-manis! Cuma berlaku buat 1 permen ya,
+              jangan ngelunjak minta sekardus 😜</p><button class="coupon-btn"
+              onclick="claimCoupon('coupon-1',this)">🎟️ Klaim Kupon Ini!</button>
+          </div>
+          <div class="coupon-claimed-msg">🎉 BERHASIL DIKLAIM!<br />Kirim screenshot ini ke WA aku ya 📲</div>
+        </div>
+        <div class="coupon" id="coupon-2">
+          <div class="coupon-stamp">✅</div>
+          <div class="coupon-header"><span class="coupon-emoji">🦗</span>
+            <div class="coupon-title">Dikasih Jangkrik Hidup</div>
+          </div>
+          <div class="coupon-body">
+            <p class="coupon-desc">Buat nemenin kamu kalau lagi kesepian. Suaranya dijamin bikin tidur makin nyenyak
+            </p><button class="coupon-btn" onclick="claimCoupon('coupon-2',this)">🎟️
+              Klaim
+              Kupon Ini!</button>
+          </div>
+          <div class="coupon-claimed-msg">🎉 BERHASIL DIKLAIM!<br />Kirim screenshot ini ke WA aku ya 📲</div>
+        </div>
+        <div class="coupon" id="coupon-3">
+          <div class="coupon-stamp">✅</div>
+          <div class="coupon-header"><span class="coupon-emoji">🧞‍♂️</span>
+            <div class="coupon-title">Request Bebas Suka-Suka</div>
+          </div>
+          <div class="coupon-body">
+            <p class="coupon-desc">Kamu dapet 1 kesempatan buat request apa aja ke aku lewat WhatsApp. Syarat &amp;
+              Ketentuan berlaku (kalau susah aku tolak 😝)</p><button class="coupon-btn"
+              onclick="claimCoupon('coupon-3',this)">🎟️ Klaim
+              Kupon Ini!</button>
+          </div>
+          <div class="coupon-claimed-msg">🎉 BERHASIL DIKLAIM!<br />Kirim screenshot &amp; requestnya ke WA aku ya 📲
+          </div>
+        </div>
+        <div class="coupon" id="coupon-4">
+          <div class="coupon-stamp">✅</div>
+          <div class="coupon-header"><span class="coupon-emoji">💆‍♀️</span>
+            <div class="coupon-title">Telponan malam malam</div>
+          </div>
+          <div class="coupon-body">
+            <p class="coupon-desc">Sesi curhat kegiatan masing masing CUYYYYY💖.</p><button class="coupon-btn"
+              onclick="claimCoupon('coupon-4',this)">🎟️
+              Klaim Kupon Ini!</button>
+          </div>
+          <div class="coupon-claimed-msg">🎉 BERHASIL DIKLAIM!<br />Kirim screenshot ini ke WA aku ya 📲</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider">💖 🌸 💖</div>
+
+    <footer id="footer">
+      <div class="footer-love">💖</div>
+      <h2 class="footer-title">Made with ❤️ and endless love<br />for <em>[NAMA_PASANGAN]</em></h2>
+      <p class="footer-sub">Setiap kata di sini ditulis dari hati yang paling tulus ~</p>
+      <a href="https://wa.me/62895322547470?text=Haii%20sayang!%20Aku%20udah%20buka%20hadiah%20ulang%20tahun%20dari%20kamu%20%F0%9F%A5%BA%F0%9F%92%96%20Makasih%20yaaa!"
+        class="wa-btn" target="_blank" rel="noopener" id="wa-reply-btn">
+        <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+        Kirim Pesan Balasan via WhatsApp 💬
+      </a>
+      <p class="footer-credit">🌸 Dibuat dengan segenap cinta, khusus untuk kamu ~<br />Happy Birthday! Semoga panjang
+        umur dan selalu bahagia 🎂✨</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
